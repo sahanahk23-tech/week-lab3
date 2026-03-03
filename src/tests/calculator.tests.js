@@ -1,5 +1,26 @@
-const { add, subtract, multiply, divide } = require('../calculator');
+const { add, subtract, multiply, divide, modulo, power, squareRoot } = require('../calculator');
 describe('Calculator Functions', () => {
+  test('modulo: 5 % 2 = 1', () => {
+    expect(modulo(5, 2)).toBe(1);
+  });
+  test('modulo by zero throws error', () => {
+    expect(() => modulo(5, 0)).toThrow('Division by zero');
+  });
+  test('power: 2 ^ 3 = 8', () => {
+    expect(power(2, 3)).toBe(8);
+  });
+  test('power: 5 ^ 0 = 1', () => {
+    expect(power(5, 0)).toBe(1);
+  });
+  test('square root: sqrt(16) = 4', () => {
+    expect(squareRoot(16)).toBe(4);
+  });
+  test('square root: sqrt(2) ≈ 1.414', () => {
+    expect(squareRoot(2)).toBeCloseTo(1.414, 3);
+  });
+  test('square root of negative throws error', () => {
+    expect(() => squareRoot(-9)).toThrow('Cannot take square root of negative number');
+  });
   test('addition: 2 + 3 = 5', () => {
     expect(add(2, 3)).toBe(5);
   });
